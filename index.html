@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Dla Ciebie ❤️</title>
+</head>
+
+<body>
+
+    <h1>Kliknij mnię ❤️</h1>
+
+    <div class="heart" id="mainHeart">❤️</div>
+
+    <div class="message" id="message">
+        <div class="popup">
+            <h3>Kokchanie!</h3>
+            <a>Wybuchłem bardzo złe zrobiłem może nie miałem tego na celu ale przesadziełem bardzo cie przepraszam, ale nie bądź już zła na mnie. Smutno dzisiaj mi było że nie miałem osoby do której moge zdać raport o całym moim dniu. Wisze ci maczka kotek i myśle że musimy pogadać</a>
+        </div>
+    </div>
+
+    <script>
+        const heart = document.getElementById("mainHeart");
+        const message = document.getElementById("message");
+        const close = document.getElementById("close");
+
+        heart.addEventListener("click", () => {
+
+            message.classList.add("show");
+            heart.style.transform = "scale(1.4)";
+
+            let totalHearts = 300;
+            let created = 0;
+
+            const interval = setInterval(() => {
+
+                for (let i = 0; i < 10; i++) {
+                    if (created >= totalHearts) {
+                        clearInterval(interval);
+                        break;
+                    }
+
+                    let smallHeart = document.createElement("div");
+                    smallHeart.innerHTML = Math.random() > 0.5 ? "💜" : "💕";
+                    smallHeart.classList.add("floating-heart");
+
+                    smallHeart.style.left = Math.random() * window.innerWidth + "px";
+                    smallHeart.style.top = Math.random() * window.innerHeight + "px";
+                    smallHeart.style.fontSize = (15 + Math.random() * 40) + "px";
+
+                    const randomX = (Math.random() - 0.5) * 600 + "px";
+                    const randomY = (Math.random() - 0.5) * 600 + "px";
+
+                    smallHeart.style.setProperty('--x', randomX);
+                    smallHeart.style.setProperty('--y', randomY);
+
+                    document.body.appendChild(smallHeart);
+
+                    setTimeout(() => {
+                        smallHeart.remove();
+                    }, 3000);
+
+                    created++;
+                }
+
+            }, 10);
+        });
+    </script>
+
+</body>
+
+</html>

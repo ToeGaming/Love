@@ -1,0 +1,73 @@
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            background: linear-gradient(135deg, #2b1055, #5f0a87, #a4508b);
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            color: white;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            font-size: 40px;
+        }
+
+        .heart {
+            font-size: 300px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .heart:hover {
+            transform: scale(1.5);
+        }
+
+        .message {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease;
+            backdrop-filter: blur(8px);
+        }
+
+        .show {
+            display: flex;
+        }
+
+        .floating-heart {
+            position: absolute;
+            pointer-events: none;
+            animation: explode 4s ease-out forwards;
+        }
+
+        .popup {
+            background: #5f0a8786;
+            border-radius: 20px;
+            height: 200px;
+            width: 400px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            color: white;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(var(--x), var(--y)) scale(1.5);
+                opacity: 0;
+            }
+        }
